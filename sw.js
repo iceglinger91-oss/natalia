@@ -3,7 +3,7 @@
 // Cuando hay conexión, el navegador compara este archivo con el del servidor; si cambió la
 // versión, descarga la nueva en segundo plano y la app muestra "Nueva versión disponible".
 // Los datos clínicos NUNCA pasan por aquí: viven en el almacenamiento local del equipo.
-const VERSION = '2.2.0-790f03c4de';
+const VERSION = '2.2.1-e0e1334616';
 const CACHE = `control-prenatal-${VERSION}`;
 // El lector de fotos (≈ 10 MB) se guarda aparte para no descargarlo de nuevo en cada versión
 const OCR_CACHE = 'natalia-ocr-v1';
