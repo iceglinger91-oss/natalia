@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planes de Natalia · control prenatal</title>
+<meta name="description" content="Planes de Natalia para médicos, ginecólogos y clínicas: prueba gratis de 30 días, Esencial, Consultorio y Clínica.">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root { --borgona:#7A1D3C; --acento:#A2244A; --texto:#654B54; --tinta:#261B1F; --rosa:#FDEEF1; --linea:#DDC2C9; --papel:#FFFBFC; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Lexend, system-ui, sans-serif; font-weight:300; color:var(--tinta); background:var(--papel); line-height:1.55; }
+  a { color:var(--acento); }
+  .ancho { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.barra { height:6px; background:var(--borgona); }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .marca { display:flex; align-items:center; gap:10px; font-family:Lora, serif; font-weight:600; font-size:22px; color:var(--borgona); text-decoration:none; }
+  .marca img { width:34px; height:34px; border-radius:9px; }
+  .intro { padding:40px 0 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:48px; align-items:end; }
+  h1 { font-family:Lora, serif; font-weight:600; font-size:clamp(34px,5vw,56px); line-height:1.06; color:var(--borgona); margin:0; letter-spacing:-.01em; }
+  .intro p { font-size:18px; color:var(--texto); margin:0; max-width:44ch; }
+  .promesa { margin:26px 0 0; border-left:3px solid var(--acento); padding:4px 0 4px 16px; font-family:Lora, serif; font-style:italic; font-size:19px; color:var(--tinta); max-width:52ch; }
+  .controles { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin:34px 0 18px; }
+  .periodo { display:inline-flex; background:#F3E4E8; border-radius:999px; padding:4px; }
+  .periodo button { border:0; background:transparent; font:inherit; font-weight:500; color:var(--texto); padding:9px 18px; border-radius:999px; cursor:pointer; }
+  .periodo button[aria-pressed="true"] { background:#fff; color:var(--borgona); box-shadow:0 1px 3px rgb(122 29 60/.18); }
+  .codigo { display:flex; gap:8px; align-items:center; }
+  .codigo label { font-size:14px; color:var(--texto); }
+  input { font:inherit; font-weight:400; border:1px solid var(--linea); border-radius:10px; padding:9px 12px; background:#fff; color:var(--tinta); }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid #E7A9BB; outline-offset:2px; }
+  .planes { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--linea); border-radius:22px; background:#fff; overflow:hidden; }
+  .plan { padding:28px 26px 30px; display:flex; flex-direction:column; border-left:1px solid var(--linea); min-width:0; }
+  .plan:first-child { border-left:0; }
+  .plan.destacado { background:var(--rosa); }
+  .plan h2 { font-family:Lora, serif; font-weight:600; font-size:26px; color:var(--borgona); margin:0 0 4px; }
+  .para { font-size:14px; color:var(--texto); margin:0 0 20px; min-height:2.6em; }
+  .precio { font-size:46px; font-weight:500; color:var(--tinta); letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums; }
+  .precio small { font-size:15px; font-weight:400; color:var(--texto); letter-spacing:0; }
+  .nota { font-size:13px; color:var(--texto); margin:8px 0 20px; min-height:2.6em; }
+  ul.incluye { list-style:none; padding:0; margin:0 0 26px; font-size:15px; flex:1; }
+  ul.incluye li { padding:7px 0 7px 24px; border-top:1px solid #F1DFE4; position:relative; }
+  ul.incluye li::before { content:""; position:absolute; left:2px; top:14px; width:10px; height:6px; border-left:2px solid var(--acento); border-bottom:2px solid var(--acento); transform:rotate(-45deg); }
+  .medicos { display:flex; align-items:center; gap:10px; font-size:14px; margin:-8px 0 18px; }
+  .medicos button { width:30px; height:30px; border-radius:50%; border:1px solid var(--linea); background:#fff; font-size:18px; color:var(--borgona); cursor:pointer; }
+  .boton { display:block; width:100%; text-align:center; border:0; border-radius:12px; padding:13px 16px; font:inherit; font-weight:500; font-size:16px; cursor:pointer; background:var(--borgona); color:#fff; text-decoration:none; }
+  .boton:hover { background:var(--acento); }
+  .boton.sec { background:#fff; color:var(--borgona); border:1px solid var(--borgona); }
+  .prueba { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; margin-top:18px; padding:20px 26px; border:1px dashed var(--linea); border-radius:18px; }
+  .prueba b { font-weight:500; color:var(--borgona); }
+  .mensaje { margin:14px 0 0; padding:12px 16px; border-radius:12px; background:#FFF4E5; color:#7A4A00; font-size:15px; display:none; }
+  .mensaje.ver { display:block; }
+  section.datos { margin:64px 0 0; display:grid; grid-template-columns:1fr 1.6fr; gap:40px; }
+  section.datos h3, .preguntas h3 { font-family:Lora, serif; font-weight:600; font-size:28px; color:var(--borgona); margin:0; line-height:1.15; }
+  .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .pasos div { border-top:2px solid var(--borgona); padding-top:12px; font-size:15px; color:var(--texto); }
+  .pasos b { display:block; font-weight:500; color:var(--tinta); margin-bottom:4px; }
+  .preguntas { margin:64px 0 0; }
+  details { border-top:1px solid var(--linea); padding:14px 0; max-width:780px; }
+  summary { cursor:pointer; font-weight:500; }
+  details p { margin:8px 0 0; color:var(--texto); }
+  footer { margin:70px 0 0; padding:26px 0 40px; border-top:1px solid var(--linea); font-size:13px; color:var(--texto); }
+  @media (max-width:900px) {
+    .intro, section.datos { grid-template-columns:1fr; gap:20px; }
+    .planes { grid-template-columns:1fr; }
+    .plan { border-left:0; border-top:1px solid var(--linea); }
+    .plan:first-child { border-top:0; }
+    .pasos { grid-template-columns:1fr; }
+    .para, .nota { min-height:0; }
+  }
+</style>
+</head>
+<body>
+<header class="barra"></header>
+<div class="ancho">
+  <nav><a class="marca" href="./"><img src="icons/icon-192.png" alt="">Natalia</a><a href="./">Abrir Natalia</a></nav>
+
+  <div class="intro">
+    <div>
+      <h1>El control prenatal de su consulta, completo y en orden.</h1>
+      <p class="promesa">Si un mes no paga, sus pacientes siguen ahí: puede consultarlas, imprimir y exportar. Nunca bloqueamos ni borramos su información.</p>
+    </div>
+    <p>Expediente obstétrico según la NOM-007 y las GPC, alertas clínicas, papelería con su nombre, carnet perinatal y consentimientos informados. Funciona sin internet, en su computadora.</p>
+  </div>
+
+  <div class="controles">
+    <div class="periodo" role="group" aria-label="Forma de pago">
+      <button type="button" data-periodo="mensual" aria-pressed="true">Pago mensual</button>
+      <button type="button" data-periodo="anual" aria-pressed="false">Pago anual · 2 meses gratis</button>
+    </div>
+    <div class="codigo"><label for="codigo">¿Tiene un código?</label><input id="codigo" autocomplete="off" placeholder="NATALIA30" size="14"></div>
+  </div>
+
+  <div class="planes">
+    <article class="plan" data-plan="esencial">
+      <h2>Esencial</h2>
+      <p class="para">Para el médico que quiere el expediente clínico completo.</p>
+      <div class="precio" data-mensual="299" data-anual="2,990"></div>
+      <p class="nota"></p>
+      <ul class="incluye">
+        <li>Pacientes sin límite</li>
+        <li>Consultas, laboratorios, vacunas, diabetes gestacional, Doppler y escalas</li>
+        <li>Alertas: preeclampsia, criterios de Gibbs, semáforo de riesgo</li>
+        <li>Receta, nota, historia clínica, referencia y carnet perinatal</li>
+        <li>Consentimientos informados listos para imprimir</li>
+      </ul>
+      <button class="boton sec" data-comprar="esencial">Contratar Esencial</button>
+    </article>
+    <article class="plan destacado" data-plan="consultorio">
+      <h2>Consultorio</h2>
+      <p class="para">Para el consultorio que también quiere llenar su agenda.</p>
+      <div class="precio" data-mensual="549" data-anual="5,490"></div>
+      <p class="nota"></p>
+      <ul class="incluye">
+        <li>Todo lo de Esencial</li>
+        <li>Agenda de citas con horarios</li>
+        <li>Asistente que agenda por chat</li>
+        <li>Recordatorios y seguimiento por WhatsApp</li>
+        <li>Solicitud de reseñas en Google y conexión con su página web</li>
+      </ul>
+      <button class="boton" data-comprar="consultorio">Contratar Consultorio</button>
+    </article>
+    <article class="plan" data-plan="clinica">
+      <h2>Clínica</h2>
+      <p class="para">Para clínicas y hospitales con varios médicos.</p>
+      <div class="precio" data-mensual="990" data-anual="9,900"></div>
+      <p class="nota"></p>
+      <div class="medicos"><button type="button" data-med="-1" aria-label="Un médico menos">−</button><span><b id="nmed">2</b> médicos</span><button type="button" data-med="1" aria-label="Un médico más">+</button></div>
+      <ul class="incluye">
+        <li>Todo lo de Consultorio</li>
+        <li>2 médicos incluidos; $299 al mes por médico adicional</li>
+        <li>10 embarazos nuevos al mes incluidos</li>
+        <li>$50 por cada embarazo adicional en el mes</li>
+      </ul>
+      <button class="boton sec" data-comprar="clinica">Contratar Clínica</button>
+    </article>
+  </div>
+  <p class="mensaje" id="mensaje" role="status"></p>
+
+  <div class="prueba">
+    <span><b>Prueba gratis 30 días.</b> Toda la parte clínica, hasta 5 pacientes activas a la vez. Sin tarjeta.</span>
+    <a class="boton sec" style="width:auto" href="./">Empezar la prueba</a>
+  </div>
+
+  <section class="datos">
+    <h3>Qué pasa si un pago no se hace</h3>
+    <div class="pasos">
+      <div><b>7 días antes</b>Natalia le avisa que su plan está por vencer.</div>
+      <div><b>15 días de gracia</b>Todo sigue funcionando mientras regulariza su pago.</div>
+      <div><b>Después, modo consulta</b>Ve, imprime y exporta a todas sus pacientes. Solo se pausa capturar información nueva.</div>
+    </div>
+  </section>
+
+  <section class="preguntas">
+    <h3>Preguntas frecuentes</h3>
+    <details><summary>¿Dónde se guardan los datos de mis pacientes?</summary><p>En su computadora. Natalia no sube expedientes a ningún servidor; usted hace respaldos cuando quiere y los guarda donde prefiera.</p></details>
+    <details><summary>¿Necesito internet?</summary><p>Solo para pagar y, de vez en cuando, para que Natalia encuentre su renovación. El resto del tiempo funciona sin conexión.</p></details>
+    <details><summary>¿Cómo activo mi plan?</summary><p>Al pagar recibe por correo una clave. En Natalia, abra Configuración → Licencia y plan, péguela y pulse «Activar clave».</p></details>
+    <details><summary>¿Puedo pagar por transferencia u OXXO?</summary><p>Sí, en el pago anual. Escríbanos y le enviamos los datos; al confirmar el pago le mandamos su clave.</p></details>
+    <details><summary>¿Los precios incluyen IVA?</summary><p>No. Los precios son en pesos mexicanos más IVA, y emitimos factura.</p></details>
+    <details><summary>¿Puedo cancelar?</summary><p>Cuando quiera, sin penalización. Su plan sigue activo hasta el final del periodo pagado y después pasa a modo consulta.</p></details>
+  </section>
+
+  <footer>Natalia · software de control prenatal para médicos de primer contacto y ginecología. Precios en pesos mexicanos más IVA.</footer>
+</div>
+
+<script>
+  // Dirección del servidor de licencias (Cloudflare Worker). Vacía mientras no esté publicado.
+  const SERVIDOR = '';
+  // Contacto para pagos por transferencia u OXXO mientras no hay pago en línea (correo o enlace de WhatsApp).
+  const CONTACTO = '';
+
+  const q = new URLSearchParams(location.search);
+  let periodo = q.get('periodo') === 'anual' ? 'anual' : 'mensual';
+  let medicos = 2;
+  const codigo = document.getElementById('codigo');
+  if (q.get('codigo')) codigo.value = q.get('codigo').toUpperCase();
+  const msg = document.getElementById('mensaje');
+  const aviso = (t) => { msg.textContent = t; msg.classList.add('ver'); };
+
+  function pintar() {
+    document.querySelectorAll('.periodo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.periodo === periodo));
+    document.querySelectorAll('.plan').forEach((p) => {
+      const pr = p.querySelector('.precio');
+      const base = Number(pr.dataset[periodo].replace(',', ''));
+      const extra = p.dataset.plan === 'clinica' ? (medicos - 2) * (periodo === 'anual' ? 2990 : 299) : 0;
+      pr.innerHTML = `$${(base + extra).toLocaleString('es-MX')}<small> ${periodo === 'anual' ? 'al año' : 'al mes'}</small>`;
+      p.querySelector('.nota').textContent = periodo === 'anual'
+        ? `Equivale a $${Math.round((base + extra) / 12).toLocaleString('es-MX')} al mes. Más IVA.`
+        : 'Más IVA. Cancele cuando quiera.';
+    });
+    document.getElementById('nmed').textContent = medicos;
+  }
+  document.querySelectorAll('.periodo button').forEach((b) => b.addEventListener('click', () => { periodo = b.dataset.periodo; pintar(); }));
+  document.querySelectorAll('[data-med]').forEach((b) => b.addEventListener('click', () => { medicos = Math.min(30, Math.max(2, medicos + Number(b.dataset.med))); pintar(); }));
+
+  document.querySelectorAll('[data-comprar]').forEach((b) => b.addEventListener('click', async () => {
+    const plan = b.dataset.comprar;
+    if (!SERVIDOR) {
+      aviso(CONTACTO ? `El pago en línea abre muy pronto. Para contratar ya, escríbanos a ${CONTACTO} y le enviamos los datos de pago.` : 'El pago en línea abre muy pronto. Mientras tanto puede usar la prueba gratis de 30 días.');
+      return;
+    }
+    b.disabled = true; const texto = b.textContent; b.textContent = 'Abriendo el pago…';
+    try {
+      const r = await fetch(`${SERVIDOR}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan, periodo, medicos, email: q.get('email') || '', nombre: q.get('nombre') || '', codigo: codigo.value.trim() }) });
+      const j = await r.json();
+      if (j.url) { location.href = j.url; return; }
+      aviso(j.error || 'No se pudo abrir el pago. Intente de nuevo.');
+    } catch { aviso('No hay conexión con el servidor de pagos. Revise su internet e intente de nuevo.'); }
+    b.disabled = false; b.textContent = texto;
+  }));
+  if (q.get('plan')) document.querySelector(`[data-plan="${q.get('plan')}"]`)?.scrollIntoView({ block: 'center' });
+  pintar();
+</script>
+</body>
+</html>
