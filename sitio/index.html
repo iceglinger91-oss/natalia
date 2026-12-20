@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es-MX" data-type="software" data-radius="round" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natalia: software de control prenatal para médicos y ginecólogos</title>
+<meta name="description" content="Natalia lleva el expediente obstétrico conforme a la NOM-007, calcula semanas y fecha probable de parto y avisa los riesgos. Funciona sin internet en Windows y Mac.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Natalia: software de control prenatal para médicos y ginecólogos">
+<meta property="og:description" content="Expediente obstétrico, alertas de riesgo y papelería con su nombre, en su computadora y sin internet.">
+<meta property="og:image" content="https://iceglinger91-oss.github.io/natalia/sitio/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<meta name="theme-color" content="#fffbfc">
+<!-- <link rel="canonical" href="https://(dominio de Natalia)/"> cuando exista el dominio -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/layout/demo.css">
+<style>
+:root {
+  --p-bg: #fffbfc; --p-surface: #fdeef1; --p-ink: #261b1f; --p-muted: #6b5560;
+  --p-accent: #7a1d3c; --p-accent-ink: #fffbfc; --p-action: #7a1d3c; --p-action-ink: #fffbfc;
+  --p-inv-bg: #261b1f; --p-inv-surface: #33282c; --p-inv-ink: #fffbfc; --p-inv-muted: #a59da0;
+  --p-inv-accent: #fffbfc; --p-inv-accent-ink: #261b1f; --p-inv-action: #fffbfc; --p-inv-action-ink: #261b1f;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<style>
+  /* Natalia's own window: the rose side bar of the app, its patient list and the open record */
+  .hero--centred .hero__window { background: radial-gradient(80% 90% at 50% 0%, #f9d3dc 0, #f8e3e8 50%, #fdf3f5 100%); }
+  .n-win { background: #fff; color: #261b1f; border-radius: 16px; overflow: hidden; font: 400 14px/1.4 var(--font-text);
+    box-shadow: 0 0 0 1px rgb(122 29 60 / .10), 0 30px 60px -30px rgb(122 29 60 / .35); }
+  .n-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid #f1e3e7; font-size: 13px; color: #6b5560; }
+  .n-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #ecdde2; display: inline-block; margin-right: 2px; }
+  .n-win__bar b { font-weight: 500; color: #261b1f; } .n-win__bar .sp { flex: 1; }
+  .n-win__body { display: grid; grid-template-columns: 236px 1fr; min-height: 0; }
+  .n-win__bar { height: 36px; }
+  .n-list { background: #fdf3f5; border-right: 1px solid #f1e3e7; padding: 12px; display: grid; align-content: start; gap: 4px; }
+  .n-list .q { height: 34px; border-bottom: 1px solid #e6d3d9; display: flex; align-items: center; padding: 0 10px; color: #8a7680; font-size: 13px; margin-bottom: 6px; }
+  .n-pt { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 9px 10px; border-radius: 10px; font-size: 13px; }
+  .n-pt.is-on { background: #fff; box-shadow: 0 0 0 1px #f1e3e7; }
+  .n-pt b { font-weight: 500; } .n-pt span { color: #7d6871; } .n-pt em { font-style: normal; font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 99px; align-self: center; }
+  .r-alto { background: #fde2e2; color: #9b1c1c; } .r-medio { background: #fdf0d5; color: #8a5a00; } .r-bajo { background: #def3e6; color: #1f6f55; }
+  .n-rec { padding: 14px 20px; display: grid; gap: 10px; align-content: start; }
+  .n-rec__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .n-rec__head h4 { margin: 0; font: 500 17px/1.3 var(--font-text); }
+  .n-gauge { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .n-gauge div { background: #fdf3f5; border-radius: 10px; padding: 8px 12px; }
+  .n-gauge small { display: block; font-size: 12px; color: #7d6871; } .n-gauge b { font-weight: 500; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .n-note { font-size: 13px; color: #6b5560; display: flex; gap: 8px; align-items: center; }
+  .n-note::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+  .n-alert { border-left: 3px solid #b42318; background: #fff4f2; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; }
+  .n-alert b { font-weight: 500; color: #9b1c1c; }
+  .n-acts { display: flex; gap: 8px; } .n-acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #7a1d3c; color: #fff; }
+  .n-acts span + span { background: #fdeef1; color: #7a1d3c; }
+  @media (max-width: 639px) { .n-win__body { grid-template-columns: 1fr; } .n-list, .n-win__bar .sp ~ span, .n-note { display: none; } .n-rec { padding: 14px; gap: 10px; } .n-gauge div { padding: 6px 8px; } .n-gauge b { font-size: 14px; } }
+
+  .hero--centred .hero__lead { color: var(--ink); }
+  /* feature panels: each holds one piece of Natalia on the pale rose ground */
+  #consulta .panel { --p-h: 300px; padding: 16px; background: #fdeef1; display: grid; place-items: center; padding: 24px; }
+  @media (max-width: 639px) { #consulta .panel { --p-h: 168px; padding: 10px; } #consulta .frag { padding: 10px 12px; } #consulta .frag h5 { display: none; } #consulta .disc svg { width: 96px; height: 96px; } #consulta .disc { grid-template-columns: 96px 1fr; } }
+  .frag { background: #fff; border-radius: 14px; font-size: 13px; box-shadow: 0 0 0 1px rgb(122 29 60 / .10), 0 18px 40px -24px rgb(122 29 60 / .35); padding: 16px 18px; width: min(380px, 100%); font: 400 14px/1.45 var(--font-text); color: #261b1f; transition: transform .25s ease; }
+  .card:hover .frag { transform: translateY(-2px); }
+  .frag h5 { margin: 0 0 10px; font: 500 13px/1.3 var(--font-text); color: #7d6871; }
+  .disc { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; }
+  .disc svg { width: 120px; height: 120px; }
+  .disc dl { margin: 0; display: grid; gap: 6px; } .disc dt { font-size: 12px; color: #7d6871; } .disc dd { margin: 0 0 4px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips span { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: #fdf3f5; border: 1px solid #f1e3e7; }
+  .chips span.on { background: #fde2e2; border-color: #f7c4c4; color: #9b1c1c; }
+  .semaforo { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; }
+  .semaforo i { width: 12px; height: 12px; border-radius: 50%; background: #e9dde1; } .semaforo i.r { background: #c0392b; }
+  .todo { display: grid; gap: 7px; } .todo div { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; font-size: 14px; }
+  .todo div::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #c9aeb7; }
+  .todo div.ok::before { background: #1f6f55; border-color: #1f6f55; }
+  .todo div span { font-size: 12px; color: #7d6871; font-variant-numeric: tabular-nums; }
+  .agenda { display: grid; gap: 6px; } .agenda div { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; background: #fdf3f5; font-size: 14px; }
+  .agenda time { font-variant-numeric: tabular-nums; color: #7d6871; font-size: 13px; } .agenda em { font-style: normal; font-size: 12px; color: #1f6f55; }
+  .agenda div.now { background: #7a1d3c; color: #fff; } .agenda div.now time, .agenda div.now em { color: #fbdde4; }
+
+  /* the printed half-letter prescription */
+  #papeleria .paper-stage { background: #fdeef1; border-radius: var(--r-lg); min-height: 560px; display: grid; place-items: center; padding: 40px; position: relative; overflow: hidden; }
+  .paper { position: relative; z-index: 1; background: #fff; width: min(340px, 100%); aspect-ratio: 5.5 / 8.5; border-radius: 4px; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 30px 60px -30px rgb(80 20 40 / .45); padding: 26px 24px; font: 400 11px/1.45 var(--font-text); color: #261b1f; display: flex; flex-direction: column; gap: 10px; transition: transform .3s ease; }
+  .paper:hover { transform: translateY(-2px); }
+  .paper__head { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1.5px solid #7a1d3c; padding-bottom: 8px; }
+  .paper__head b { display: block; font: 600 13px/1.25 var(--font-text); color: #7a1d3c; }
+  .paper__pt { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); min-width: 0; gap: 2px 10px; background: #fdf3f5; border-radius: 4px; padding: 6px 8px; }
+  .paper__rx { flex: 1; display: grid; align-content: start; gap: 8px; }
+  .paper__rx p { margin: 0; } .paper__rx b { font-weight: 600; }
+  .paper__sign { border-top: 1px solid #261b1f; width: 60%; margin: 0 auto; text-align: center; padding-top: 4px; font-size: 10px; color: #6b5560; }
+  @media (max-width: 1023px) { #papeleria .paper-stage { min-height: 460px; } }
+  @media (max-width: 639px) { #papeleria .paper-stage { min-height: 380px; padding: 20px; } .paper { width: min(250px, 100%); padding: 16px; font-size: 9.5px; } }
+  .formats { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: 0; }
+  .formats li { display: grid; grid-template-columns: 1fr auto; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font-size: var(--t-body); }
+  .formats li span { color: var(--muted); }
+
+  /* the data diagram on the dark band */
+  .hub { width: 100%; height: auto; display: block; }
+  .hub text { font: 500 15px var(--font-text); fill: #fffbfc; }
+  .hub .sm { font: 400 13px var(--font-text); fill: #c9bcc1; }
+  .datos-points { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-5); }
+  .datos-points li { display: grid; gap: var(--s-1); padding-top: var(--s-4); border-top: 1px solid rgb(255 251 252 / .16); }
+  .datos-points b { font-weight: 500; font-size: var(--t-card); }
+
+  /* plans */
+  .plans { list-style: none; padding: 0; margin: 0; }
+  .plans li { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .plans b { font-weight: 500; font-size: var(--t-card); } .plans strong { font-weight: 500; grid-row: 1 / span 2; grid-column: 2; align-self: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plans span { color: var(--ink); font-size: var(--t-body); }
+  .plans__note { margin: var(--s-5) 0 var(--s-4); max-width: 52ch; }
+  .lic-stage { background: #fdeef1; border-radius: var(--r-lg); min-height: 520px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 40px; min-width: 0; }
+  #precios .span-7 { min-width: 0; }
+  .lic { width: min(520px, 100%); min-width: 0; padding: 22px 24px; }
+  .lic__key { min-width: 0; }
+  .lic__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .lic__row > div { border: 1px solid #f1e3e7; border-radius: 12px; padding: 10px 14px; display: grid; gap: 2px; }
+  .lic__row small, .lic__key small { font-size: 12px; color: #7d6871; } .lic__row b { font-weight: 500; font-size: 16px; } .lic__row b.ok { color: #1f6f55; } .lic__row span { font-size: 12px; color: #7d6871; }
+  .lic__box { background: #eaf6ef; border: 1px solid #c9e8d6; color: #1f4d3c; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  .lic__box b { font-weight: 500; }
+  .lic__key span { display: block; max-width: 100%; font: 400 12px/1.4 var(--font-mono); background: #fdf3f5; border-radius: 8px; padding: 8px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lic__link { margin-top: var(--s-4); }
+  @media (max-width: 639px) { .lic-stage { min-height: 340px; padding: 16px; } .lic__row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!-- type: software (Natalia, app de escritorio de control prenatal)
+     deal: hero centred, nav nav-cards → nav-split (sin fotografías para las tarjetas), close close-type, footer footer-dark,
+     rhythm dark-band (#datos), buttons arrow, mark wordmark → el logotipo de Natalia (icono propio del cliente)
+     palette: los colores de la marca de Natalia (start.mjs brand: fondo rosa claro, tinta casi negra, acento borgoña); type onest
+     moments: el bucle de pasos dentro de la ventana del hero (data-ly-steps); la carpeta de momentos del kit no está instalada -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><img src="icono.png" alt="" width="28" height="28" style="border-radius:7px;margin-right:8px;vertical-align:-7px">Natalia</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#consulta">Consulta</a></div>
+      <div class="nav__item"><a class="nav__link" href="#papeleria">Papelería</a></div>
+      <div class="nav__item"><a class="nav__link" href="#precios">Precios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#datos">Datos</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://iceglinger91-oss.github.io/natalia/">Probar 30 días gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="https://iceglinger91-oss.github.io/natalia/fundador.html"><span>Licencia Fundador</span><span class="muted">10 lugares a $3,000 + IVA</span></a>
+        <h1 id="hero-h">Control prenatal para médicos y ginecólogos</h1>
+        <p class="hero__lead">Natalia calcula semanas y fecha probable de parto, avisa el riesgo y le dice qué estudio toca, conforme a la NOM-007. Funciona sin internet, en Windows y Mac.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://iceglinger91-oss.github.io/natalia/">Probar 30 días gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#precios">Ver precios</a></div>
+      </div>
+      <div class="hero__window" role="img" aria-label="Natalia abre el expediente de una embarazada de 29 semanas con presión de 145/95 y le marca riesgo alto con los estudios a pedir">
+        <div class="ly-piece n-win" aria-hidden="true">
+          <div class="n-win__bar"><span><i></i><i></i><i></i></span><span><b>Pacientes</b> · 12 en control</span><span class="sp"></span><span>Hoy, consulta 3 de 8</span></div>
+          <div class="n-win__body">
+            <div class="n-list">
+              <div class="q">Buscar por nombre o CURP</div>
+              <div class="n-pt is-on"><b>M. G. L.</b><em class="r-alto">Alto</em><span>29.1 sem · G2 P1</span></div>
+              <div class="n-pt"><b>A. R. T.</b><em class="r-bajo">Bajo</em><span>14.3 sem · G1</span></div>
+              <div class="n-pt"><b>L. C. M.</b><em class="r-medio">Medio</em><span>36.0 sem · G3 P2</span></div>
+            </div>
+            <div class="n-rec">
+              <div class="n-rec__head"><h4>Consulta de 29 semanas</h4><span class="r-alto" style="font-size:12px;font-weight:500;padding:2px 10px;border-radius:99px">Alto riesgo</span></div>
+              <div class="n-gauge"><div><small>Semanas</small><b>29.1</b></div><div><small>Fecha probable</small><b>05/mar/2027</b></div><div><small>Presión</small><b>145/95</b></div></div>
+              <div data-ly-steps="900">
+                <div class="n-note" data-step>Revisando criterios de preeclampsia</div>
+                <div class="n-alert" data-step style="margin-top:8px"><b>Presión de 140/90 o más tras la semana 20.</b> Pida proteínas en orina y valore referencia a segundo nivel.</div>
+                <div class="n-acts" data-step style="margin-top:8px"><span>Imprimir hoja de referencia</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="consulta" aria-labelledby="consulta-h">
+    <div class="wrap">
+        <div class="section-head">
+          <h2 id="consulta-h">Cada consulta prenatal en un solo expediente. <span class="muted">Usted explora y Natalia hace las cuentas.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-3">
+            <h3>Gestograma prenatal en pantalla</h3>
+            <p>Desde la fecha de última menstruación o el ultrasonido, con el disco del gestograma en pantalla.</p>
+            <div class="panel" role="img" aria-label="Gestograma: última menstruación 29 de mayo de 2026, 29.1 semanas, fecha probable de parto 5 de marzo de 2027">
+              <div class="frag" aria-hidden="true">
+                <h5>Gestograma</h5>
+                <div class="disc">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fdf3f5" stroke="#f1e3e7" stroke-width="2"/><circle cx="60" cy="60" r="54" fill="none" stroke="#7a1d3c" stroke-width="8" stroke-dasharray="247 339" transform="rotate(-90 60 60)" stroke-linecap="round"/><circle cx="60" cy="60" r="36" fill="#fff"/><text x="60" y="58" text-anchor="middle" font-size="22" font-weight="500" fill="#261b1f">29.1</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="#7d6871">semanas</text></svg>
+                  <dl><dt>Última menstruación</dt><dd>29/may/2026</dd><dt>Fecha probable de parto</dt><dd>05/mar/2027</dd></dl>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-3">
+            <h3>Semáforo de riesgo prenatal</h3>
+            <p>Revisa factores de riesgo, presión y laboratorios, y pone a cada paciente en el semáforo.</p>
+            <div class="panel" role="img" aria-label="Factores de riesgo marcados: hipertensión y cesárea previa; semáforo en rojo">
+              <div class="frag" aria-hidden="true">
+                <h5>Factores de riesgo</h5>
+                <div class="chips"><span class="on">Presión 145/95</span><span class="on">Cesárea previa</span><span>Diabetes</span><span>Edad 35 o más</span><span>Anemia</span><span>Embarazo múltiple</span></div>
+                <div class="semaforo"><i></i><i></i><i class="r"></i><b style="font-weight:500">Alto riesgo · referencia</b></div>
+              </div>
+            </div>
+          </article>
+        <article class="card card--row card--open span-3">
+          <h3>Estudios de los 3 trimestres</h3>
+          <p>La lista sale de la NOM-007 y de las guías de práctica clínica, con la semana en que toca cada estudio.</p>
+          <div class="panel" role="img" aria-label="Estudios del segundo trimestre: tres hechos y la curva de tolerancia a la glucosa pendiente para las semanas 24 a 28">
+            <div class="frag" aria-hidden="true">
+              <h5>Segundo trimestre</h5>
+              <div class="todo">
+                <div class="ok">Biometría hemática<span>sem 16</span></div>
+                <div class="ok">Examen general de orina<span>sem 16</span></div>
+                <div class="ok">Ultrasonido estructural<span>sem 20</span></div>
+                <div>Curva de tolerancia a la glucosa<span>sem 24 a 28</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-3">
+          <h3>Agenda prenatal del consultorio</h3>
+          <p>Con el plan Consultorio, la agenda y los recordatorios por WhatsApp para que la paciente no falte.</p>
+          <div class="panel" role="img" aria-label="Agenda del martes: tres citas prenatales, la de las 10:30 en curso">
+            <div class="frag" aria-hidden="true">
+              <h5>Martes</h5>
+              <div class="agenda">
+                <div><time>09:00</time>Control 16 semanas<em>Confirmó</em></div>
+                <div class="now"><time>10:30</time>Control 29 semanas<em>En consulta</em></div>
+                <div><time>12:00</time>Primera consulta<em>Confirmó</em></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="papeleria" aria-labelledby="papeleria-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="papeleria-h">Papelería de Natalia con su nombre</h2>
+            <p>Al guardar la consulta, Natalia arma los documentos con los datos que ya capturó. Usted solo imprime.</p>
+          </div>
+          <ul class="formats">
+            <li>Receta<span>media carta</span></li>
+            <li>Solicitud de laboratorio y ultrasonido<span>media carta</span></li>
+            <li>Historia clínica y nota médica<span>carta</span></li>
+            <li>Consentimientos informados<span>carta</span></li>
+            <li>Carnet perinatal<span>tríptico</span></li>
+          </ul>
+        </div>
+        <div class="span-7 start-6">
+          <div class="paper-stage" role="img" aria-label="Receta de media carta impresa por Natalia con el tratamiento de una embarazada de 29 semanas">
+            <div class="paper" aria-hidden="true">
+              <div class="paper__head"><div><b>Consultorio de ginecología</b>Médico cirujano · Cédula profesional</div><div style="text-align:right">19/dic/2026</div></div>
+              <div class="paper__pt"><span>Paciente: M. G. L.</span><span>29.1 sem</span><span>FPP 05/mar/2027</span><span>TA 145/95</span></div>
+              <div class="paper__rx">
+                <p><b>Ácido acetilsalicílico 100 mg</b><br>1 tableta por la noche hasta la semana 36.</p>
+                <p><b>Carbonato de calcio 600 mg</b><br>1 tableta cada 12 horas con alimentos.</p>
+                <p><b>Signos de alarma:</b> dolor de cabeza intenso, visión borrosa, zumbido de oídos o hinchazón de cara y manos. Acuda a urgencias.</p>
+              </div>
+              <div class="paper__sign">Nombre y firma del médico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="precios" aria-labelledby="precios-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="precios-h">Planes y precios. <span class="muted">En pesos, más IVA, con factura.</span></h2>
+          </div>
+          <ul class="plans">
+            <li><b>Esencial</b><span>Expediente, alertas, papelería y consentimientos</span><strong>$299 al mes</strong></li>
+            <li><b>Consultorio</b><span>Todo lo de Esencial, con agenda y recordatorios por WhatsApp</span><strong>$549 al mes</strong></li>
+            <li><b>Clínica</b><span>2 médicos y 10 embarazos nuevos al mes; $50 por embarazo adicional</span><strong>$990 al mes</strong></li>
+          </ul>
+          <p class="plans__note">El pago anual trae 2 meses gratis. Si un mes no paga, sus pacientes siguen ahí para consultar e imprimir.</p>
+          <a class="link" href="https://iceglinger91-oss.github.io/natalia/precios.html">Comparar los planes</a>
+        </div>
+        <div class="span-7 start-6">
+          <div class="lic-stage" role="img" aria-label="Pantalla de Natalia, Licencia y plan: licencia Fundador vitalicia activa, con el aviso de 10 lugares a 3,000 pesos más IVA">
+            <div class="frag lic" aria-hidden="true">
+              <h5>Configuración · Licencia y plan</h5>
+              <div class="lic__row"><div><small>Plan actual</small><b>Fundador (vitalicia)</b><span>Para siempre</span></div><div><small>Estado</small><b class="ok">Funcionando</b><span>Todos los módulos del consultorio</span></div></div>
+              <div class="lic__box"><b>Licencia Fundador</b> Pago único de $3,000 + IVA, plan Consultorio con todas las actualizaciones. Solo 10 lugares.</div>
+              <div class="lic__key"><small>Clave de licencia</small><span>NATALIA-eyJ2IjoxLCJwbGFu…</span></div>
+            </div>
+          </div>
+          <a class="link lic__link" href="https://iceglinger91-oss.github.io/natalia/fundador.html">Ver la licencia Fundador</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="datos" aria-labelledby="datos-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="datos-h">Natalia guarda los expedientes en su computadora</h2>
+            <p>Natalia no sube expedientes a ningún servidor. Trabaja sin conexión y usted guarda los respaldos donde prefiera.</p>
+          </div>
+          <ul class="datos-points">
+            <li><b>Sin internet en consulta</b><span>Solo lo usa para activar su clave y recibir actualizaciones.</span></li>
+            <li><b>Nunca se bloquean sus pacientes</b><span>Si un mes no paga, puede consultarlas, imprimir y exportar.</span></li>
+          </ul>
+        </div>
+        <div class="span-7 start-6">
+          <svg class="hub" viewBox="0 0 600 520" role="img" aria-label="Diagrama: la computadora del médico guarda expedientes, respaldos e impresiones; hacia internet solo sale la versión instalada y la licencia, nunca datos de pacientes">
+            <rect x="0" y="0" width="600" height="520" rx="24" fill="#33282c"/>
+            <g stroke="#7a1d3c" stroke-width="2" fill="none">
+              <path class="pulse" d="M300 260 L130 110"/><path class="pulse" d="M300 260 L470 110"/><path class="pulse" d="M300 260 L130 410"/>
+              <path d="M300 260 L470 410" stroke="#6b5560" stroke-dasharray="3 7"/>
+            </g>
+            <rect x="200" y="215" width="200" height="90" rx="16" fill="#7a1d3c"/>
+            <text x="300" y="255" text-anchor="middle">Su computadora</text><text class="sm" x="300" y="280" text-anchor="middle" fill="#fbdde4">Natalia instalada</text>
+            <g><rect x="40" y="70" width="180" height="76" rx="14" fill="#261b1f" stroke="#4a3d42"/><text x="130" y="104" text-anchor="middle">Expedientes</text><text class="sm" x="130" y="126" text-anchor="middle">de sus pacientes</text></g>
+            <g><rect x="380" y="70" width="180" height="76" rx="14" fill="#261b1f" stroke="#4a3d42"/><text x="470" y="104" text-anchor="middle">Respaldos</text><text class="sm" x="470" y="126" text-anchor="middle">en su USB o nube</text></g>
+            <g><rect x="40" y="372" width="180" height="76" rx="14" fill="#261b1f" stroke="#4a3d42"/><text x="130" y="406" text-anchor="middle">Impresora</text><text class="sm" x="130" y="428" text-anchor="middle">recetas y formatos</text></g>
+            <g><rect x="380" y="372" width="180" height="76" rx="14" fill="#261b1f" stroke="#4a3d42" stroke-dasharray="4 6"/><text x="470" y="406" text-anchor="middle">Internet</text><text class="sm" x="470" y="428" text-anchor="middle">solo versión y licencia</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Pruebe Natalia en su próxima consulta</h2>
+        <p>30 días gratis con hasta 5 pacientes, sin tarjeta. En Windows y Mac, y en iPhone desde el navegador.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://iceglinger91-oss.github.io/natalia/">Probar 30 días gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="icono.png" alt="" width="28" height="28" style="border-radius:7px;margin-right:8px;vertical-align:-7px">Natalia</a>
+          <p class="footer__lede">Software de control prenatal para médicos de primer contacto y ginecología, hecho en Cárdenas, Tabasco.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Producto</h3><ul><li><a href="#consulta">Consulta</a></li><li><a href="#papeleria">Papelería</a></li><li><a href="#datos">Datos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Planes</h3><ul><li><a href="https://iceglinger91-oss.github.io/natalia/precios.html">Todos los planes</a></li><li><a href="https://iceglinger91-oss.github.io/natalia/fundador.html">Licencia Fundador</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ayuda</h3><ul><li><a href="https://iceglinger91-oss.github.io/natalia/precios.html">Preguntas frecuentes</a></li><li><a href="https://iceglinger91-oss.github.io/natalia/">Abrir Natalia</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Natalia · Dr. Santiago Montejo Serafín</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="https://iceglinger91-oss.github.io/natalia/">Probar 30 días gratis</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
