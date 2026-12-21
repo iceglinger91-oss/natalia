@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gracias · Natalia</title><link rel="icon" href="icons/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500&family=Lora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
 body{margin:0;font-family:Lexend,system-ui,sans-serif;font-weight:300;color:#261B1F;background:#FFFBFC;line-height:1.55}
 .barra{height:6px;background:#7A1D3C}.c{max-width:640px;margin:0 auto;padding:56px 24px}
@@ -10,21 +10,21 @@ pre{white-space:pre-wrap;word-break:break-all;background:#FDEEF1;border-radius:1
 button{font:inherit;font-weight:500;border:0;border-radius:12px;padding:12px 18px;background:#7A1D3C;color:#fff;cursor:pointer}
 ol{padding-left:20px}a{color:#A2244A}
 </style></head><body><div class="barra"></div><div class="c">
-<h1>Su plan está activo</h1>
+<h1>Gracias por elegir Natalia</h1>
 <p id="estado">Estamos preparando su clave…</p>
 <pre id="clave" hidden></pre>
 <p><button id="copiar" hidden>Copiar clave</button></p>
 <ol><li>Abra Natalia → Configuración → <b>Licencia y plan</b>.</li><li>Pegue la clave y pulse <b>Activar clave</b>.</li></ol>
-<p>También se la enviamos por correo. <a href="./">Abrir Natalia</a></p>
+<p>¿Algún problema? Escriba a <a href="mailto:montejoserafin@hotmail.com">montejoserafin@hotmail.com</a>. Tiene 30 días para pedir una <a href="legal/devoluciones.html">devolución</a>. <a href="./">Abrir Natalia</a></p>
 </div><script>
 const SERVIDOR = '';
 const s = new URLSearchParams(location.search).get('s');
 const e = document.getElementById('estado'), pre = document.getElementById('clave'), bt = document.getElementById('copiar');
 async function buscar(n) {
-  if (!SERVIDOR || !s) { e.textContent = 'Revise su correo: ahí llega su clave en unos minutos.'; return; }
+  if (!SERVIDOR || !s) { e.textContent = 'Cuando confirmemos su pago, le enviaremos su clave por correo.'; return; }
   try { const j = await (await fetch(SERVIDOR + '/licencia', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sesion: s }) })).json();
     if (j.clave) { pre.textContent = j.clave; pre.hidden = bt.hidden = false; e.textContent = 'Esta es su clave de licencia:'; return; } } catch {}
-  if (n < 10) setTimeout(() => buscar(n + 1), 2000); else e.textContent = 'Su pago se registró. La clave llegará a su correo en unos minutos.';
+  if (n < 10) setTimeout(() => buscar(n + 1), 2000); else e.textContent = 'Aún no podemos confirmar su clave aquí. Revise su correo; si no llega, escríbanos a montejoserafin@hotmail.com.';
 }
 bt.onclick = () => navigator.clipboard.writeText(pre.textContent).then(() => { bt.textContent = 'Copiada'; });
 buscar(0);

@@ -3,12 +3,12 @@
 // Cuando hay conexión, el navegador compara este archivo con el del servidor; si cambió la
 // versión, descarga la nueva en segundo plano y la app muestra "Nueva versión disponible".
 // Los datos clínicos NUNCA pasan por aquí: viven en el almacenamiento local del equipo.
-const VERSION = '2.6.0-8dd3bc35cd';
+const VERSION = '2.7.0-74577ce875';
 const CACHE = `control-prenatal-${VERSION}`;
 // El lector de fotos (≈ 10 MB) se guarda aparte para no descargarlo de nuevo en cada versión
 const OCR_CACHE = 'natalia-ocr-v1';
 const OCR = ['./ocr/worker.min.js', './ocr/tesseract-core-simd-lstm.wasm.js', './ocr/tesseract-core-lstm.wasm.js', './ocr/spa.traineddata.gz'];
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './fuentes/fuentes.css', './fuentes/lexend.woff2', './fuentes/lora-600.woff2', './legal/legal.css', './legal/privacidad.html', './legal/terminos.html', './legal/devoluciones.html', './legal/cookies.html', './legal/licencias.html', './legal/textos-licencias.txt'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' })))));
@@ -34,7 +34,12 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     // Siempre abre la versión instalada (instantáneo y sin depender de la red).
-    e.respondWith(caches.open(CACHE).then(async (c) => (await c.match('./index.html')) || fetch(req)));
+    // Solo la app se abre desde el equipo; precios, licencia y textos legales tienen su propia página.
+    const base = new URL('./', self.location).pathname, ruta = new URL(req.url).pathname;
+    const esApp = ruta === base || ruta === base + 'index.html';
+    e.respondWith(caches.open(CACHE).then(async (c) => esApp
+      ? (await c.match('./index.html')) || fetch(req)
+      : fetch(req).catch(async () => (await c.match(req, { ignoreSearch: true })) || Response.error())));
     return;
   }
   e.respondWith((async () => {

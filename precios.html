@@ -6,8 +6,8 @@
 <title>Planes de Natalia · control prenatal</title>
 <meta name="description" content="Planes de Natalia para médicos, ginecólogos y clínicas: prueba gratis de 30 días, Esencial, Consultorio y Clínica.">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
   :root { --borgona:#7A1D3C; --acento:#A2244A; --texto:#654B54; --tinta:#261B1F; --rosa:#FDEEF1; --linea:#DDC2C9; --papel:#FFFBFC; }
   * { box-sizing:border-box; }
@@ -51,6 +51,11 @@
   .prueba b { font-weight:500; color:var(--borgona); }
   .mensaje { margin:14px 0 0; padding:12px 16px; border-radius:12px; background:#FFF4E5; color:#7A4A00; font-size:15px; display:none; }
   .mensaje.ver { display:block; }
+  .precio small { display:block; margin-top:8px; }
+  .intro .promesa { margin:26px 0 0; font-size:19px; color:var(--tinta); }
+  .acepto { margin:18px 0 0; display:grid; gap:10px; font-size:15px; }
+  .acepto label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+  .acepto input { width:20px; height:20px; margin:2px 0 0; padding:0; flex:none; accent-color:var(--borgona); }
   section.datos { margin:64px 0 0; display:grid; grid-template-columns:1fr 1.6fr; gap:40px; }
   section.datos h3, .preguntas h3 { font-family:Lora, serif; font-weight:600; font-size:28px; color:var(--borgona); margin:0; line-height:1.15; }
   .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -81,7 +86,7 @@
       <h1>El control prenatal de su consulta, completo y en orden.</h1>
       <p class="promesa">Si un mes no paga, sus pacientes siguen ahí: puede consultarlas, imprimir y exportar. Nunca bloqueamos ni borramos su información.</p>
     </div>
-    <p>Expediente obstétrico según la NOM-007 y las GPC, alertas clínicas, papelería con su nombre, carnet perinatal y consentimientos informados. Funciona sin internet, en su computadora.</p>
+    <p>Expediente obstétrico basado en la NOM-007 y las GPC, alertas clínicas, papelería con su nombre, carnet perinatal y consentimientos informados. Funciona sin internet, en su computadora.</p>
   </div>
 
   <div class="controles">
@@ -89,7 +94,7 @@
       <button type="button" data-periodo="mensual" aria-pressed="true">Pago mensual</button>
       <button type="button" data-periodo="anual" aria-pressed="false">Pago anual · 2 meses gratis</button>
     </div>
-    <div class="codigo"><label for="codigo">¿Tiene un código?</label><input id="codigo" autocomplete="off" placeholder="NATALIA30" size="14"></div>
+    <div class="codigo"><label for="codigo">¿Tiene un código?</label><input id="codigo" autocomplete="off" placeholder="Opcional" size="14"></div>
   </div>
 
   <div class="planes">
@@ -109,14 +114,14 @@
     </article>
     <article class="plan destacado" data-plan="consultorio">
       <h2>Consultorio</h2>
-      <p class="para">Para el consultorio que también quiere llenar su agenda.</p>
+      <p class="para">Para el consultorio que también quiere organizar su agenda.</p>
       <div class="precio" data-mensual="549" data-anual="5,490"></div>
       <p class="nota"></p>
       <ul class="incluye">
         <li>Todo lo de Esencial</li>
         <li>Agenda de citas con horarios</li>
         <li>Asistente que agenda por chat</li>
-        <li>Recordatorios y seguimiento por WhatsApp</li>
+        <li>Recordatorios por WhatsApp con un toque; el envío automático requiere su propia cuenta de Meta, que puede tener costo</li>
         <li>Solicitud de reseñas en Google y conexión con su página web</li>
       </ul>
       <button class="boton" data-comprar="consultorio">Contratar Consultorio</button>
@@ -129,12 +134,16 @@
       <div class="medicos"><button type="button" data-med="-1" aria-label="Un médico menos">−</button><span><b id="nmed">2</b> médicos</span><button type="button" data-med="1" aria-label="Un médico más">+</button></div>
       <ul class="incluye">
         <li>Todo lo de Consultorio</li>
-        <li>2 médicos incluidos; $299 al mes por médico adicional</li>
+        <li>2 médicos incluidos; $346.84 al mes por médico adicional, con IVA</li>
         <li>10 embarazos nuevos al mes incluidos</li>
-        <li>$50 por cada embarazo adicional en el mes</li>
+        <li>$58.00 por cada embarazo adicional en el mes, con IVA; le enviamos el detalle antes de cobrarlo</li>
       </ul>
       <button class="boton sec" data-comprar="clinica">Contratar Clínica</button>
     </article>
+  </div>
+  <div class="acepto">
+    <label><input type="checkbox" id="acepta"> <span>Leí y acepto los <a href="legal/terminos.html">términos</a> y la <a href="legal/devoluciones.html">política de devoluciones</a>. Conozco el <a href="legal/privacidad.html">aviso de privacidad</a>.</span></label>
+    <label><input type="checkbox" id="cobro"> <span>Autorizo el cobro automático del total mostrado, <b id="texto-cobro">cada mes</b>, en la fecha de contratación. Me avisarán cinco días antes y puedo cancelar sin costo.</span></label>
   </div>
   <p class="mensaje" id="mensaje" role="status"></p>
 
@@ -154,22 +163,23 @@
 
   <section class="preguntas">
     <h3>Preguntas frecuentes</h3>
-    <details><summary>¿Dónde se guardan los datos de mis pacientes?</summary><p>En su computadora. Natalia no sube expedientes a ningún servidor; usted hace respaldos cuando quiere y los guarda donde prefiera.</p></details>
-    <details><summary>¿Necesito internet?</summary><p>Solo para pagar y, de vez en cuando, para que Natalia encuentre su renovación. El resto del tiempo funciona sin conexión.</p></details>
+    <details><summary>¿Dónde se guardan los datos de mis pacientes?</summary><p>En su computadora. Natalia no sube expedientes a nuestros servidores. Si se pierde el equipo no podemos recuperarlos, así que haga respaldos con frecuencia; puede protegerlos con contraseña.</p></details>
+    <details><summary>¿Necesito internet?</summary><p>Para contratar, descargar versiones nuevas y usar WhatsApp o su página web. El expediente, los cálculos y la impresión funcionan sin conexión.</p></details>
     <details><summary>¿Cómo activo mi plan?</summary><p>Al pagar recibe por correo una clave. En Natalia, abra Configuración → Licencia y plan, péguela y pulse «Activar clave».</p></details>
-    <details><summary>¿Puedo pagar por transferencia u OXXO?</summary><p>Sí, en el pago anual. Escríbanos y le enviamos los datos; al confirmar el pago le mandamos su clave.</p></details>
-    <details><summary>¿Los precios incluyen IVA?</summary><p>No. Los precios son en pesos mexicanos más IVA, y emitimos factura.</p></details>
-    <details><summary>¿Puedo cancelar?</summary><p>Cuando quiera, sin penalización. Su plan sigue activo hasta el final del periodo pagado y después pasa a modo consulta.</p></details>
+    <details><summary>¿Puedo pagar por transferencia?</summary><p>Por transferencia, sí, en el pago anual. Escriba a <a href="mailto:montejoserafin@hotmail.com">montejoserafin@hotmail.com</a>; al confirmar el pago le mandamos su clave.</p></details>
+    <details><summary>¿Los precios incluyen IVA?</summary><p>Sí. El número grande es el total que paga, en pesos mexicanos, y debajo está el desglose. No hay cargos por instalar, activar, cancelar ni exportar.</p></details>
+    <details><summary>¿Puedo cancelar?</summary><p>Cuando quiera, sin penalización ni explicaciones: escriba a <a href="mailto:montejoserafin@hotmail.com?subject=Cancelar">montejoserafin@hotmail.com</a>. Su plan sigue activo hasta el final del periodo pagado y después pasa a modo consulta.</p></details>
+    <details><summary>¿Y si no me convence?</summary><p>Tiene 30 días para pedir el 100% de su primer pago. <a href="legal/devoluciones.html">Vea cómo</a>.</p></details>
   </section>
 
-  <footer>Natalia · software de control prenatal para médicos de primer contacto y ginecología. Precios en pesos mexicanos más IVA.</footer>
+  <footer>Natalia · software de control prenatal para médicos de primer contacto y ginecología. Precios en pesos mexicanos, con IVA incluido en el total.<p style="margin:10px 0 0"><a href="legal/privacidad.html">Privacidad</a> · <a href="legal/terminos.html">Términos</a> · <a href="legal/devoluciones.html">Devoluciones</a> · <a href="legal/cookies.html">Cookies</a> · <a href="legal/licencias.html">Licencias</a></p></footer>
 </div>
 
 <script>
   // Dirección del servidor de licencias (Cloudflare Worker). Vacía mientras no esté publicado.
   const SERVIDOR = '';
   // Contacto para pagos por transferencia u OXXO mientras no hay pago en línea (correo o enlace de WhatsApp).
-  const CONTACTO = '';
+  const CONTACTO = 'montejoserafin@hotmail.com';
 
   const q = new URLSearchParams(location.search);
   let periodo = q.get('periodo') === 'anual' ? 'anual' : 'mensual';
@@ -179,16 +189,20 @@
   const msg = document.getElementById('mensaje');
   const aviso = (t) => { msg.textContent = t; msg.classList.add('ver'); };
 
+  const pesos = (n) => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+  const total = (n) => pesos(Math.round(n * 116) / 100);
+
   function pintar() {
+    document.getElementById('texto-cobro').textContent = periodo === 'anual' ? 'cada año' : 'cada mes';
     document.querySelectorAll('.periodo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.periodo === periodo));
     document.querySelectorAll('.plan').forEach((p) => {
       const pr = p.querySelector('.precio');
       const base = Number(pr.dataset[periodo].replace(',', ''));
       const extra = p.dataset.plan === 'clinica' ? (medicos - 2) * (periodo === 'anual' ? 2990 : 299) : 0;
-      pr.innerHTML = `$${(base + extra).toLocaleString('es-MX')}<small> ${periodo === 'anual' ? 'al año' : 'al mes'}</small>`;
+      pr.innerHTML = `${total(base + extra)}<small> ${periodo === 'anual' ? 'al año' : 'al mes'}, con IVA</small>`;
       p.querySelector('.nota').textContent = periodo === 'anual'
-        ? `Equivale a $${Math.round((base + extra) / 12).toLocaleString('es-MX')} al mes. Más IVA.`
-        : 'Más IVA. Cancele cuando quiera.';
+        ? `${pesos(base + extra)} + ${pesos((base + extra) * 0.16)} de IVA. Pago único por 12 meses.`
+        : `${pesos(base + extra)} + ${pesos((base + extra) * 0.16)} de IVA. Cancele cuando quiera.`;
     });
     document.getElementById('nmed').textContent = medicos;
   }
@@ -197,14 +211,16 @@
 
   document.querySelectorAll('[data-comprar]').forEach((b) => b.addEventListener('click', async () => {
     const plan = b.dataset.comprar;
+    const acepta = document.getElementById('acepta'), cobro = document.getElementById('cobro');
+    if (SERVIDOR && !(acepta.checked && cobro.checked)) { aviso('Antes de pagar, lea y marque las dos casillas.'); (acepta.checked ? cobro : acepta).focus(); return; }
     if (!SERVIDOR) {
-      aviso(CONTACTO ? `El pago en línea abre muy pronto. Para contratar ya, escríbanos a ${CONTACTO} y le enviamos los datos de pago.` : 'El pago en línea abre muy pronto. Mientras tanto puede usar la prueba gratis de 30 días.');
+      aviso(CONTACTO ? `Todavía no cobramos en línea. Para contratar, escríbanos a ${CONTACTO} y le enviamos los datos de pago.` : 'El pago en línea abre muy pronto. Mientras tanto puede usar la prueba gratis de 30 días.');
       return;
     }
     b.disabled = true; const texto = b.textContent; b.textContent = 'Abriendo el pago…';
     try {
       const r = await fetch(`${SERVIDOR}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan, periodo, medicos, email: q.get('email') || '', nombre: q.get('nombre') || '', codigo: codigo.value.trim() }) });
+        body: JSON.stringify({ plan, periodo, medicos, aceptaTerminos: acepta.checked, aceptaCobroRecurrente: cobro.checked, versionTerminos: '2026-12-21', email: q.get('email') || '', nombre: q.get('nombre') || '', codigo: codigo.value.trim() }) });
       const j = await r.json();
       if (j.url) { location.href = j.url; return; }
       aviso(j.error || 'No se pudo abrir el pago. Intente de nuevo.');
