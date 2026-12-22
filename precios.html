@@ -56,6 +56,9 @@
   .acepto { margin:18px 0 0; display:grid; gap:10px; font-size:15px; }
   .acepto label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
   .acepto input { width:20px; height:20px; margin:2px 0 0; padding:0; flex:none; accent-color:var(--borgona); }
+  .acepto .dato-compra { flex-direction:column; gap:4px; cursor:auto; }
+  .acepto .dato-compra small { opacity:.75; font-size:13px; }
+  .acepto .dato-compra input { width:100%; max-width:420px; height:auto; margin:0; padding:10px 12px; border:1px solid var(--linea); color:var(--tinta); }
   section.datos { margin:64px 0 0; display:grid; grid-template-columns:1fr 1.6fr; gap:40px; }
   section.datos h3, .preguntas h3 { font-family:Lora, serif; font-weight:600; font-size:28px; color:var(--borgona); margin:0; line-height:1.15; }
   .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -142,6 +145,10 @@
     </article>
   </div>
   <div class="acepto">
+    <label class="dato-compra" for="email-compra"><span>Correo donde recibirá su clave <small>(confírmelo; si lo deja vacío, se lo pedirá la página de pago)</small></span>
+      <input type="email" id="email-compra" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@correo.com"></label>
+    <label class="dato-compra" for="nombre-compra"><span>Nombre del titular <small>(opcional)</small></span>
+      <input type="text" id="nombre-compra" autocomplete="name" maxlength="120"></label>
     <label><input type="checkbox" id="acepta"> <span>Leí y acepto los <a href="legal/terminos.html">términos</a> y la <a href="legal/devoluciones.html">política de devoluciones</a>. Conozco el <a href="legal/privacidad.html">aviso de privacidad</a>.</span></label>
     <label><input type="checkbox" id="cobro"> <span>Autorizo el cobro automático del total mostrado, <b id="texto-cobro">cada mes</b>, en la fecha de contratación. Me avisarán cinco días antes y puedo cancelar sin costo.</span></label>
   </div>
@@ -186,6 +193,10 @@
   let medicos = 2;
   const codigo = document.getElementById('codigo');
   if (q.get('codigo')) codigo.value = q.get('codigo').toUpperCase();
+  // El correo y el nombre del enlace solo prellenan campos visibles; se envía lo que el comprador ve y confirma.
+  const emailCompra = document.getElementById('email-compra'), nombreCompra = document.getElementById('nombre-compra');
+  if (q.get('email')) emailCompra.value = q.get('email').slice(0, 120);
+  if (q.get('nombre')) nombreCompra.value = q.get('nombre').slice(0, 120);
   const msg = document.getElementById('mensaje');
   const aviso = (t) => { msg.textContent = t; msg.classList.add('ver'); };
 
@@ -217,10 +228,12 @@
       aviso(CONTACTO ? `Todavía no cobramos en línea. Para contratar, escríbanos a ${CONTACTO} y le enviamos los datos de pago.` : 'El pago en línea abre muy pronto. Mientras tanto puede usar la prueba gratis de 30 días.');
       return;
     }
+    const correo = emailCompra.value.trim();
+    if (correo && !emailCompra.checkValidity()) { aviso('Revise el correo: ahí le llegará su clave.'); emailCompra.focus(); return; }
     b.disabled = true; const texto = b.textContent; b.textContent = 'Abriendo el pago…';
     try {
       const r = await fetch(`${SERVIDOR}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan, periodo, medicos, aceptaTerminos: acepta.checked, aceptaCobroRecurrente: cobro.checked, versionTerminos: '2026-12-21', email: q.get('email') || '', nombre: q.get('nombre') || '', codigo: codigo.value.trim() }) });
+        body: JSON.stringify({ plan, periodo, medicos, aceptaTerminos: acepta.checked, aceptaCobroRecurrente: cobro.checked, versionTerminos: '2026-12-21', email: correo, nombre: nombreCompra.value.trim(), codigo: codigo.value.trim() }) });
       const j = await r.json();
       if (j.url) { location.href = j.url; return; }
       aviso(j.error || 'No se pudo abrir el pago. Intente de nuevo.');
