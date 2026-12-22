@@ -2,6 +2,8 @@
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gracias · Natalia</title><link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="sitio/assets/motion/motion.css">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-enter')</script>
 <style>
 body{margin:0;font-family:Lexend,system-ui,sans-serif;font-weight:300;color:#261B1F;background:#FFFBFC;line-height:1.55}
 .barra{height:6px;background:#7A1D3C}.c{max-width:640px;margin:0 auto;padding:56px 24px}
@@ -10,12 +12,12 @@ pre{white-space:pre-wrap;word-break:break-all;background:#FDEEF1;border-radius:1
 button{font:inherit;font-weight:500;border:0;border-radius:12px;padding:12px 18px;background:#7A1D3C;color:#fff;cursor:pointer}
 ol{padding-left:20px}a{color:#A2244A}
 </style></head><body><div class="barra"></div><div class="c">
-<h1>Gracias por elegir Natalia</h1>
-<p id="estado">Estamos preparando su clave…</p>
+<h1><span class="m-w" style="--i:0">Gracias</span> <span class="m-w" style="--i:1">por</span> <span class="m-w" style="--i:2">elegir</span> <span class="m-w" style="--i:3">Natalia</span></h1>
+<p id="estado" class="m-hero" style="--d:220ms">Estamos preparando su clave…</p>
 <pre id="clave" hidden></pre>
-<p><button id="copiar" hidden>Copiar clave</button></p>
-<ol><li>Abra Natalia → Configuración → <b>Licencia y plan</b>.</li><li>Pegue la clave y pulse <b>Activar clave</b>.</li></ol>
-<p>¿Algún problema? Escriba a <a href="mailto:montejoserafin@hotmail.com">montejoserafin@hotmail.com</a>. Tiene 30 días para pedir una <a href="legal/devoluciones.html">devolución</a>. <a href="./">Abrir Natalia</a></p>
+<p><button id="copiar" class="m-press" hidden>Copiar clave</button></p>
+<ol class="m-hero" style="--d:280ms"><li>Abra Natalia → Configuración → <b>Licencia y plan</b>.</li><li>Pegue la clave y pulse <b>Activar clave</b>.</li></ol>
+<p class="m-hero" style="--d:330ms">¿Algún problema? Escriba a <a href="mailto:montejoserafin@hotmail.com">montejoserafin@hotmail.com</a>. Tiene 30 días para pedir una <a href="legal/devoluciones.html">devolución</a>. <a href="./">Abrir Natalia</a></p>
 </div><script>
 const SERVIDOR = '';
 const s = new URLSearchParams(location.search).get('s');
@@ -28,4 +30,6 @@ async function buscar(n) {
 }
 bt.onclick = () => navigator.clipboard.writeText(pre.textContent).then(() => { bt.textContent = 'Copiada'; });
 buscar(0);
-</script></body></html>
+</script>
+<script src="sitio/assets/motion/motion.js" defer></script>
+</body></html>

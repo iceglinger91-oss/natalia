@@ -8,6 +8,8 @@
 <link rel="icon" href="icons/icon-192.png">
 
 <link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="sitio/assets/motion/motion.css">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-enter')</script>
 <style>
   :root { --borgona:#7A1D3C; --acento:#A2244A; --texto:#654B54; --tinta:#261B1F; --rosa:#FDEEF1; --linea:#DDC2C9; --papel:#FFFBFC; --verde:#1F6F55; }
   * { box-sizing:border-box; }
@@ -63,11 +65,11 @@
 
   <div class="portada">
     <div>
-      <h1>Natalia completa, con un solo pago.</h1>
-      <p>La Licencia Fundador es para quienes la adopten primero en su consulta: un solo pago, todos los módulos del consultorio y las actualizaciones que publiquemos, sin mensualidades.</p>
-      <p>Nos gustaría conocer su opinión para mejorar, buena o mala. No es obligatoria y no le pedimos una reseña a cambio.</p>
+      <h1><span class="m-w" style="--i:0">Natalia</span> <span class="m-w" style="--i:1">completa,</span> <span class="m-w" style="--i:2">con</span> <span class="m-w" style="--i:3">un</span> <span class="m-w" style="--i:4">solo</span> <span class="m-w" style="--i:5">pago.</span></h1>
+      <p class="m-hero" style="--d:280ms">La Licencia Fundador es para quienes la adopten primero en su consulta: un solo pago, todos los módulos del consultorio y las actualizaciones que publiquemos, sin mensualidades.</p>
+      <p class="m-hero" style="--d:330ms">Nos gustaría conocer su opinión para mejorar, buena o mala. No es obligatoria y no le pedimos una reseña a cambio.</p>
     </div>
-    <div class="boleto" aria-labelledby="t-boleto">
+    <div class="boleto m-hero--plain" style="--d:380ms" aria-labelledby="t-boleto">
       <h2 id="t-boleto">Licencia Fundador</h2>
       <div class="precio">$3,480 <small>con IVA, pago único</small></div>
       <p class="letra" style="margin-top:6px">$3,000 + $480 de IVA. No hay otros cargos.</p>
@@ -79,8 +81,8 @@
   </div>
 
   <section aria-labelledby="t-incluye">
-    <h3 id="t-incluye">Qué incluye</h3>
-    <ul class="incluye">
+    <h3 id="t-incluye" data-m="focus">Qué incluye</h3>
+    <ul class="incluye" data-m="list">
       <li>Todos los módulos del plan Consultorio: expediente, gestograma, agenda, papelería, consentimientos y reportes</li>
       <li>Pacientes ilimitadas, sin cobro por embarazo</li>
       <li>Las actualizaciones que publiquemos mientras Natalia siga en desarrollo</li>
@@ -93,8 +95,8 @@
   </section>
 
   <section aria-labelledby="t-pasos">
-    <h3 id="t-pasos">Cómo se entrega</h3>
-    <ol class="pasos">
+    <h3 id="t-pasos" data-m="focus">Cómo se entrega</h3>
+    <ol class="pasos" data-m="list">
       <li><b>Nos escribe</b>Le confirmamos disponibilidad, le enviamos los términos y los datos para pagar por transferencia. Paga después de aceptarlos.</li>
       <li><b>Confirmamos el pago</b>Le mandamos el instalador de Natalia y, si la pidió, su factura.</li>
       <li><b>Recibe su clave</b>Una clave personal, firmada por nosotros, con su nombre, su cédula y su número de Fundador.</li>
@@ -102,8 +104,8 @@
     </ol>
   </section>
 
-  <section aria-labelledby="t-preguntas">
-    <h3 id="t-preguntas">Preguntas</h3>
+  <section aria-labelledby="t-preguntas" data-m="list">
+    <h3 id="t-preguntas" data-m="focus">Preguntas</h3>
     <details><summary>¿Por qué tan barata?</summary><p>Porque necesitamos a los primeros diez médicos que la usen a diario y nos digan qué mejorar. Su pago ayuda a cubrir los gastos de arranque.</p></details>
     <details><summary>¿Qué significa “para siempre”?</summary><p>Su clave no tiene fecha de vencimiento ni mensualidad. Mientras Natalia exista recibirá sus actualizaciones; y si algún día dejáramos de desarrollarla, la versión que tenga instalada sigue funcionando sin internet.</p></details>
     <details><summary>¿Puedo compartirla con otro médico?</summary><p>No. Es personal: lleva su nombre y su cédula y sirve en hasta 2 computadoras suyas. Si cambia de computadora, avísenos y la pasamos a la nueva.</p></details>
@@ -114,5 +116,6 @@
 
   <footer>Natalia · control prenatal basado en la NOM-007-SSA2-2016 · Dr. Santiago Montejo Serafín<p style="margin:10px 0 0"><a href="legal/privacidad.html">Privacidad</a> · <a href="legal/terminos.html">Términos</a> · <a href="legal/devoluciones.html">Devoluciones</a> · <a href="legal/cookies.html">Cookies</a> · <a href="legal/licencias.html">Licencias</a></p></footer>
 </div>
+<script src="sitio/assets/motion/motion.js" defer></script>
 </body>
 </html>

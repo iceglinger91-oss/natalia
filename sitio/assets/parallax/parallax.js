@@ -33,13 +33,26 @@
         }
       });
 
+    // 1b) «Focus pull» al asomar (MOTION.md §5): un desenfoque corto que se aclara una sola vez,
+    //     con su propio tiempo (no va atado al scroll), así en reposo la imagen nunca queda borrosa.
+    //     Solo toca filter: la escala y la opacidad de arriba no cambian.
+    gsap.fromTo(img,
+      { filter: 'blur(12px)' },
+      {
+        filter: 'blur(0px)',
+        duration: 0.7,
+        ease: 'expo.out',
+        clearProps: 'filter',
+        scrollTrigger: { trigger: item, start: 'top 85%', once: true }
+      });
+
     // 2) Profundidad: mientras la página avanza D px, la imagen avanza 0.8·D px,
     //    o sea, se desplaza 0.2·D px en sentido contrario dentro de su marco.
     gsap.fromTo(depth,
       { y: function () { return -recorrido(); } },
       {
         y: function () { return recorrido(); },
-        ease: 'none',
+        ease: 'none',          // atado al scroll: tiene que ser proporcional para que vaya justo al 80 %
         scrollTrigger: {
           trigger: item,
           start: 'top bottom',

@@ -8,6 +8,8 @@
 <link rel="icon" href="icons/icon-192.png">
 
 <link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="sitio/assets/motion/motion.css">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-enter')</script>
 <style>
   :root { --borgona:#7A1D3C; --acento:#A2244A; --texto:#654B54; --tinta:#261B1F; --rosa:#FDEEF1; --linea:#DDC2C9; --papel:#FFFBFC; }
   * { box-sizing:border-box; }
@@ -86,25 +88,25 @@
 
   <div class="intro">
     <div>
-      <h1>El control prenatal de su consulta, completo y en orden.</h1>
-      <p class="promesa">Si un mes no paga, sus pacientes siguen ahí: puede consultarlas, imprimir y exportar. Nunca bloqueamos ni borramos su información.</p>
+      <h1 style="--m-ws:40ms"><span class="m-w" style="--i:0">El</span> <span class="m-w" style="--i:1">control</span> <span class="m-w" style="--i:2">prenatal</span> <span class="m-w" style="--i:3">de</span> <span class="m-w" style="--i:4">su</span> <span class="m-w" style="--i:5">consulta,</span> <span class="m-w" style="--i:6">completo</span> <span class="m-w" style="--i:7">y</span> <span class="m-w" style="--i:8">en</span> <span class="m-w" style="--i:9">orden.</span></h1>
+      <p class="promesa m-hero" style="--d:300ms">Si un mes no paga, sus pacientes siguen ahí: puede consultarlas, imprimir y exportar. Nunca bloqueamos ni borramos su información.</p>
     </div>
-    <p>Expediente obstétrico basado en la NOM-007 y las GPC, alertas clínicas, papelería con su nombre, carnet perinatal y consentimientos informados. Funciona sin internet, en su computadora.</p>
+    <p class="m-hero" style="--d:340ms">Expediente obstétrico basado en la NOM-007 y las GPC, alertas clínicas, papelería con su nombre, carnet perinatal y consentimientos informados. Funciona sin internet, en su computadora.</p>
   </div>
 
-  <div class="controles">
+  <div class="controles m-hero" style="--d:380ms">
     <div class="periodo" role="group" aria-label="Forma de pago">
-      <button type="button" data-periodo="mensual" aria-pressed="true">Pago mensual</button>
-      <button type="button" data-periodo="anual" aria-pressed="false">Pago anual · 2 meses gratis</button>
+      <button class="m-press" type="button" data-periodo="mensual" aria-pressed="true">Pago mensual</button>
+      <button class="m-press" type="button" data-periodo="anual" aria-pressed="false">Pago anual · 2 meses gratis</button>
     </div>
     <div class="codigo"><label for="codigo">¿Tiene un código?</label><input id="codigo" autocomplete="off" placeholder="Opcional" size="14"></div>
   </div>
 
-  <div class="planes">
+  <div class="planes" data-m="list">
     <article class="plan" data-plan="esencial">
       <h2>Esencial</h2>
       <p class="para">Para el médico que quiere el expediente clínico completo.</p>
-      <div class="precio" data-mensual="299" data-anual="2,990"></div>
+      <div class="precio" data-m-swap data-mensual="299" data-anual="2,990"></div>
       <p class="nota"></p>
       <ul class="incluye">
         <li>Pacientes sin límite</li>
@@ -118,7 +120,7 @@
     <article class="plan destacado" data-plan="consultorio">
       <h2>Consultorio</h2>
       <p class="para">Para el consultorio que también quiere organizar su agenda.</p>
-      <div class="precio" data-mensual="549" data-anual="5,490"></div>
+      <div class="precio" data-m-swap data-mensual="549" data-anual="5,490"></div>
       <p class="nota"></p>
       <ul class="incluye">
         <li>Todo lo de Esencial</li>
@@ -132,9 +134,9 @@
     <article class="plan" data-plan="clinica">
       <h2>Clínica</h2>
       <p class="para">Para clínicas y hospitales con varios médicos.</p>
-      <div class="precio" data-mensual="990" data-anual="9,900"></div>
+      <div class="precio" data-m-swap data-mensual="990" data-anual="9,900"></div>
       <p class="nota"></p>
-      <div class="medicos"><button type="button" data-med="-1" aria-label="Un médico menos">−</button><span><b id="nmed">2</b> médicos</span><button type="button" data-med="1" aria-label="Un médico más">+</button></div>
+      <div class="medicos"><button class="m-press" type="button" data-med="-1" aria-label="Un médico menos">−</button><span><b id="nmed">2</b> médicos</span><button class="m-press" type="button" data-med="1" aria-label="Un médico más">+</button></div>
       <ul class="incluye">
         <li>Todo lo de Consultorio</li>
         <li>2 médicos incluidos; $346.84 al mes por médico adicional, con IVA</li>
@@ -144,7 +146,7 @@
       <button class="boton sec" data-comprar="clinica">Contratar Clínica</button>
     </article>
   </div>
-  <div class="acepto">
+  <div class="acepto" data-m="rise">
     <label class="dato-compra" for="email-compra"><span>Correo donde recibirá su clave <small>(confírmelo; si lo deja vacío, se lo pedirá la página de pago)</small></span>
       <input type="email" id="email-compra" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@correo.com"></label>
     <label class="dato-compra" for="nombre-compra"><span>Nombre del titular <small>(opcional)</small></span>
@@ -154,22 +156,22 @@
   </div>
   <p class="mensaje" id="mensaje" role="status"></p>
 
-  <div class="prueba">
+  <div class="prueba" data-m="rise">
     <span><b>Prueba gratis 30 días.</b> Toda la parte clínica, hasta 5 pacientes activas a la vez. Sin tarjeta.</span>
     <a class="boton sec" style="width:auto" href="./">Empezar la prueba</a>
   </div>
 
   <section class="datos">
-    <h3>Qué pasa si un pago no se hace</h3>
-    <div class="pasos">
+    <h3 data-m="focus">Qué pasa si un pago no se hace</h3>
+    <div class="pasos" data-m="list">
       <div><b>7 días antes</b>Natalia le avisa que su plan está por vencer.</div>
       <div><b>15 días de gracia</b>Todo sigue funcionando mientras regulariza su pago.</div>
       <div><b>Después, modo consulta</b>Ve, imprime y exporta a todas sus pacientes. Solo se pausa capturar información nueva.</div>
     </div>
   </section>
 
-  <section class="preguntas">
-    <h3>Preguntas frecuentes</h3>
+  <section class="preguntas" data-m="list">
+    <h3 data-m="focus">Preguntas frecuentes</h3>
     <details><summary>¿Dónde se guardan los datos de mis pacientes?</summary><p>En su computadora. Natalia no sube expedientes a nuestros servidores. Si se pierde el equipo no podemos recuperarlos, así que haga respaldos con frecuencia; puede protegerlos con contraseña.</p></details>
     <details><summary>¿Necesito internet?</summary><p>Para contratar, descargar versiones nuevas y usar WhatsApp o su página web. El expediente, los cálculos y la impresión funcionan sin conexión.</p></details>
     <details><summary>¿Cómo activo mi plan?</summary><p>Al pagar recibe por correo una clave. En Natalia, abra Configuración → Licencia y plan, péguela y pulse «Activar clave».</p></details>
@@ -243,5 +245,6 @@
   if (q.get('plan')) document.querySelector(`[data-plan="${q.get('plan')}"]`)?.scrollIntoView({ block: 'center' });
   pintar();
 </script>
+<script src="sitio/assets/motion/motion.js" defer></script>
 </body>
 </html>

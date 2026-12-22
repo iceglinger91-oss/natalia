@@ -30,7 +30,7 @@
 /* Sin JavaScript o con «reducir movimiento»: imágenes quietas y visibles */
 @media (prefers-reduced-motion: reduce) {
   .parallax__depth { inset: 0; }
-  .parallax__img { transform: none !important; opacity: 1 !important; }
+  .parallax__img { transform: none !important; opacity: 1 !important; filter: none !important; }
 }
 /* La galería necesita más de una pantalla: crece con su contenido */
 main > section.parallax { height: auto; min-height: 100vh; min-height: 100svh; }
