@@ -131,6 +131,7 @@
   .lic__link { margin-top: var(--s-4); }
   @media (max-width: 639px) { .lic-stage { min-height: 340px; padding: 16px; } .lic__row { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="assets/parallax/parallax.css">
 </head>
 <body>
 <!-- type: software (Natalia, app de escritorio de control prenatal)
@@ -286,6 +287,20 @@
     </div>
   </section>
 
+  <section class="section parallax" id="galeria" aria-labelledby="galeria-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="galeria-h">Natalia en su consultorio</h2>
+        <p>Expediente, gestograma y calculadoras en una sola pantalla.</p>
+      </div>
+      <ul class="parallax__list">
+        <li class="parallax__item"><div class="parallax__depth"><img class="parallax__img" src="assets/parallax/ejemplo-1.svg" alt="Imagen de ejemplo: expediente de Natalia" width="1200" height="800" loading="lazy"></div></li>
+        <li class="parallax__item"><div class="parallax__depth"><img class="parallax__img" src="assets/parallax/ejemplo-2.svg" alt="Imagen de ejemplo: gestograma de Natalia" width="1200" height="800" loading="lazy"></div></li>
+        <li class="parallax__item"><div class="parallax__depth"><img class="parallax__img" src="assets/parallax/ejemplo-3.svg" alt="Imagen de ejemplo: calculadoras de Natalia" width="1200" height="800" loading="lazy"></div></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section" id="precios" aria-labelledby="precios-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -380,6 +395,9 @@
 <nav class="actionbar" aria-label="Acciones rápidas">
   <a class="btn btn--primary" href="https://iceglinger91-oss.github.io/natalia/">Probar 30 días gratis</a>
 </nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/parallax/parallax.js" defer></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 </body>
